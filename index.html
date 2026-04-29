@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create beautiful CSS gradients with real-time preview. Easy-to-use gradient generator with customizable colors, angles, and stops.">
+    <meta name="theme-color" content="#3b82f6">
+    <title>CSS Gradient Generator</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>CSS Gradient Generator</h1>
+            <p class="subtitle">直感的にグラデーションを作成・プレビュー</p>
+        </header>
+        <main>
+            <div class="controls">
+                <div class="control-group">
+                    <label for="gradient-type">グラデーションタイプ</label>
+                    <select id="gradient-type">
+                        <option value="linear">線形 (linear-gradient)</option>
+                        <option value="radial">円形 (radial-gradient)</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="angle">角度 (線形のみ)</label>
+                    <input type="range" id="angle" min="0" max="360" value="0" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-label="角度">
+                    <span id="angle-value">0deg</span>
+                </div>
+                <div class="control-group" id="radial-controls">
+                    <label for="radial-shape">形状</label>
+                    <select id="radial-shape">
+                        <option value="circle">円形</option>
+                        <option value="ellipse">楕円形</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>カラーストップ</label>
+                    <div id="color-stops" role="group" aria-label="カラーストップリスト">
+                        <!-- Color stops will be inserted here -->
+                    </div>
+                    <button id="add-stop">+ カラーストップ追加</button>
+                </div>
+                <div class="control-group">
+                    <button id="copy-btn">CSSをコピー</button>
+                </div>
+            </div>
+            <div class="preview">
+                <h2>プレビュー</h2>
+                <div id="gradient-preview" role="img" aria-label="グラデーションプレビュー">
+                    <p>ここにグラデーションが表示されます</p>
+                </div>
+            </div>
+            <div class="code">
+                <h2>生成されたCSS</h2>
+                <pre id="css-output">background: linear-gradient(0deg, #ffffff, #000000);</pre>
+                <button id="copy-code-btn">コードをコピー</button>
+            </div>
+        </main>
+        
+        <!-- Donation Section -->
+        <section class="donation-section" aria-labelledby="donation-heading">
+            <h3 id="donation-heading">👍 このツール気に入りましたか？</h3>
+            <p>開発者をサポートしてより良いツールにしましょう</p>
+            <div class="donation-buttons">
+                <a href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer" class="donation-btn btn-kofi" aria-label="Ko-fiでサポートする">
+                    <span>☕ Ko-fi</span>
+                </a>
+                <a href="https://www.buymeacoffee.com/" target="_blank" rel="noopener noreferrer" class="donation-btn btn-bmc" aria-label="Buy Me a Coffeeでサポートする">
+                    <span>☕ Buy Me a Coffee</span>
+                </a>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer>
+            <p>Made with ❤️ by <a href="#" target="_blank" rel="noopener">Your Name</a></p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then((registration) => {
+                        console.log('SW registered:', registration.scope);
+                    })
+                    .catch((error) => {
+                        console.log('SW registration failed:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
